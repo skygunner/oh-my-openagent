@@ -1,0 +1,19 @@
+name: Independent native check for PR 15342
+on:
+  push:
+    branches: ['qa/debian-review-15342-b45d']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 7d8d29ef8f7fb9998ced9ae2f6155acf3c426053
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.4.4
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun test ./packages/omo-senpi/src/components/agent-home/dev-build-runtime.test.ts
